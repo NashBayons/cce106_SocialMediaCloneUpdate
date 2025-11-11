@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:socialmedia_clone/models/userdata.dart';
 import 'package:socialmedia_clone/views/friendlist.dart';
 import 'package:socialmedia_clone/views/infoheader.dart';
-import 'package:socialmedia_clone/views/mianheader.dart';
+import 'package:socialmedia_clone/views/mainheader.dart';
 import 'package:socialmedia_clone/views/postlist.dart';
 
 class Socialmedia extends StatefulWidget {
@@ -31,20 +31,24 @@ class _SocialmediaState extends State<Socialmedia> {
           icon: Icon(Icons.arrow_back),
         ),
       ),
-      body: ListView(
-        shrinkWrap: true,
-        children: [
-          Mainheader(userdata: userdata),
-          Infoheader(userdata: userdata),
-          Friendlist(userdata: userdata),
-          const SizedBox(height: 20),
-          Padding(
-            padding: const EdgeInsets.only(left: 8.0),
-            child: Row(children: [Text('Posts', style: followTxtStyle)]),
-          ),
-          const SizedBox(height: 20),
-          Postlist(userdata: userdata),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Mainheader(userdata: userdata),
+            Infoheader(userdata: userdata),
+            Friendlist(userdata: userdata),
+            const SizedBox(height: 20),
+            Padding(
+              padding: const EdgeInsets.only(left: 8.0),
+              child: Row(
+                children: [Text('Posts', style: followTxtStyle)],
+              ),
+            ),
+            const SizedBox(height: 20),
+            Postlist(userdata: userdata),
+          ],
+        ),
       ),
     );
   }
